@@ -1,38 +1,70 @@
-# Jardín de Criaturas Lógicas
+# 🌿🦊 Jardín de Criaturas Lógicas
 
-Juego de exploración y gestión de una reserva natural. Organiza las ocho criaturas en cuatro jardines desde un mapa 2D Pixel Art; SWI-Prolog valida las ubicaciones, distribuciones y desafíos.
+![Captura del juego Jardín de Criaturas Lógicas](web/assets/captura-juego.jpg)
 
-## Requisitos
+¡Bienvenido a una reserva donde cada criatura necesita encontrar su lugar! Explora un mapa 2D de estilo **pixel art** y organiza ocho criaturas en cuatro jardines teniendo en cuenta sus necesidades y su convivencia.
 
-- SWI-Prolog (probado con SWI-Prolog 11.0.1), con sus bibliotecas HTTP incluidas.
-- Navegador moderno con soporte para Canvas y módulos JavaScript.
-- No requiere Node.js, npm ni dependencias externas.
+Detrás del juego, **SWI-Prolog** comprueba tus decisiones y busca distribuciones válidas mediante reglas y búsqueda lógica. Puedes jugar desde el navegador o usar la interfaz alternativa de consola.
 
-Ejecuta los comandos desde la raíz del proyecto.
+---
 
-## Iniciar el juego gráfico
+## ✨ Características destacadas
+
+| 🌱 Componente | 🎮 ¿Qué puedes hacer? |
+|---|---|
+| **Reserva natural** | Explorar el mapa, consultar el bestiario y asignar criaturas a los jardines. |
+| **Jardín libre** | Construir y revisar tu propia distribución a tu ritmo. |
+| **Desafío** | Resolver «Primera Visita» cumpliendo las reglas y las condiciones del escenario. |
+| **Validación lógica** | Revisar distribuciones parciales o completas y conocer los errores detectados. |
+| **Solucionador** | Pedir una pista o consultar distribuciones válidas generadas por Prolog. |
+| **Musgo y música** | Recibir pistas del enano del jardín y acompañar la partida con música ambiental. |
+
+---
+
+## 🧩 ¿Cómo se juega?
+
+1. Elige **jardín libre** o el desafío **Primera Visita** en la bienvenida.
+2. Selecciona una criatura en el bestiario y pulsa un recinto del mapa para asignarla.
+3. Consulta sus rasgos y las condiciones y capacidades de los jardines en el panel lateral.
+4. Revisa tu distribución y ajusta las ubicaciones si Prolog encuentra problemas.
+5. Si necesitas ayuda, pide una pista o consulta las soluciones del solucionador.
+
+Para superar un desafío necesitas una distribución **completa y válida** que también cumpla sus condiciones. Desde **Menú** puedes regresar a la bienvenida y continuar o cambiar de modalidad sin perder la partida actual.
+
+Las reglas consideran, entre otras cosas, el hábitat y alimento de cada criatura, la iluminación o el refugio que necesita, la capacidad del jardín y la convivencia entre criaturas.
+
+---
+
+## 🛠️ Requisitos e instalación
+
+- **SWI-Prolog**, con sus bibliotecas HTTP incluidas. El proyecto se ha probado con la versión 11.0.1.
+- Un navegador moderno con soporte para **Canvas** y módulos JavaScript.
+- No necesitas Node.js, npm ni dependencias externas.
+
+Ejecuta los siguientes comandos desde la raíz del proyecto.
+
+### 🌐 Iniciar el juego gráfico
 
 ```bash
 swipl -q -s src/api.pl -g api:iniciar -t halt
 ```
 
-Abre <http://127.0.0.1:8080/> en el navegador. La bienvenida permite comenzar en jardín libre o entrar directamente al desafío «Primera Visita»; desde «Menú» puedes regresar y continuar o cambiar de modalidad sin perder la partida actual. Para detener el servidor, pulsa `Ctrl+C` en la terminal. La API solo escucha en la interfaz local.
+Abre [http://127.0.0.1:8080/](http://127.0.0.1:8080/) en el navegador. La API escucha únicamente en la interfaz local. Para detener el servidor, pulsa `Ctrl+C` en la terminal.
 
-Selecciona una criatura en el bestiario y pulsa el recinto del mapa para asignarla. Musgo, el enano del jardín, presenta las pistas y los resultados de las validaciones de Prolog. Cambia entre jardín libre y desafío; consulta los rasgos, las capacidades y las condiciones del bioma en el panel lateral. Los botones permiten revisar una distribución parcial o completa, pedir una pista al solucionador y consultar sus soluciones. La música ambiental comienza automáticamente; si el navegador bloquea el audio automático, se inicia con el primer clic o pulsación de tecla.
+La música ambiental intenta comenzar automáticamente; si el navegador bloquea el audio, se inicia con el primer clic o pulsación de tecla.
 
-La lógica de dominio permanece en Prolog. El cliente web presenta el mundo y envía las validaciones al servidor local; `src/juego.pl` sigue disponible como interfaz de consola alternativa.
-
-### Interfaz de consola alternativa
+### 💻 Interfaz de consola alternativa
 
 ```bash
 swipl -s src/juego.pl -g iniciar -t halt
 ```
 
-En el menú, escribe el número de la opción y pulsa Enter. No necesitas escribir puntos finales; en los catálogos puedes usar un número o el nombre de la criatura/jardín.
+Escribe el número de una opción y pulsa Enter. No necesitas escribir puntos finales; en los catálogos puedes usar un número o el nombre de la criatura o jardín.
 
-### Ejemplo para superar «Primera Visita»
+<details>
+<summary>🌟 Ver una solución para «Primera Visita»</summary>
 
-En el cliente gráfico, selecciona las criaturas y asígnalas a los jardines. La distribución válida que completa el encargo es:
+Selecciona las criaturas y asígnalas a los jardines de esta forma:
 
 ```text
 Ajolote -> Bosque
@@ -45,35 +77,54 @@ Conejo -> Pradera
 Erizo -> Pradera
 ```
 
-Pulsa «Validar desafío»; Prolog confirma la victoria solo si la distribución completa y el encargo son válidos.
+Después pulsa **Validar desafío**.
 
-## Ejecutar las pruebas
+</details>
+
+---
+
+## 🧪 Pruebas
+
+Las pruebas con PlUnit comprueban el catálogo, las ubicaciones, las distribuciones parciales y completas, la recolección de errores, la capacidad, la convivencia, la búsqueda, la unicidad de soluciones y la victoria del desafío:
 
 ```bash
 swipl -s tests/pruebas.pl -g run_tests -t halt
 ```
 
-La suite PlUnit cubre el catálogo, ubicaciones adecuadas e inadecuadas, validación parcial y completa, recolección de errores, capacidad, convivencia, búsqueda, unicidad de soluciones y victoria del desafío.
-
-Las pruebas de integración de la API levantan un servidor HTTP local en el puerto `18881`; ejecútalas en un entorno que permita enlaces de loopback:
+Las pruebas de integración comprueban la API HTTP y los archivos web. Levantan un servidor local en el puerto `18881`, por lo que necesitan un entorno que permita conexiones de loopback:
 
 ```bash
 swipl -s tests/pruebas_api.pl -g run_tests -t halt
 ```
 
-Comprueban el estado/catálogo, los archivos web, validaciones inválidas y válidas, el desafío y la respuesta del solucionador.
+---
 
-## Estructura
+## 📂 Estructura del proyecto
 
-- `src/datos.pl`: catálogo, orden canónico, reglas informativas y escenario.
-- `src/reglas.pl`: validación de ubicaciones, distribuciones y desafíos.
-- `src/solucionador.pl`: búsqueda recursiva con poda por el validador.
-- `src/juego.pl`: presentación, navegación y lectura de consola.
-- `src/api.pl`: servidor HTTP local y traducción entre JSON y predicados Prolog.
-- `web/index.html`, `web/styles.css`: estructura y presentación del cliente.
-- `web/js/app.js`: selección, estado de interfaz, música ambiental generada con Web Audio y llamadas a la API.
-- `web/js/world.js`: renderizado Canvas del mapa y sus elementos pixel art.
-- `web/assets/creatures-atlas.png`: atlas de sprites de las ocho criaturas.
-- `tests/pruebas.pl`: suite automatizada PlUnit.
-- `tests/pruebas_api.pl`: pruebas HTTP de integración.
-- `INFORME.md`: explicación académica de la implementación.
+```text
+├── src/
+│   ├── datos.pl          # Criaturas, jardines y escenario
+│   ├── reglas.pl         # Validación y restricciones
+│   ├── solucionador.pl   # Búsqueda de distribuciones válidas
+│   ├── juego.pl          # Interfaz de consola
+│   └── api.pl            # Servidor HTTP local
+├── web/
+│   ├── index.html        # Estructura del cliente
+│   ├── styles.css        # Estilos
+│   ├── js/               # Interacción, audio y mapa Canvas
+│   └── assets/           # Sprites de las criaturas
+├── tests/
+│   ├── pruebas.pl        # Pruebas de lógica con PlUnit
+│   └── pruebas_api.pl    # Pruebas de integración HTTP
+├── PROJECT_SPEC.md       # Especificación base
+├── INFORME.md            # Explicación académica
+└── README.md
+```
+
+La lógica del juego está en Prolog; el cliente web presenta el mundo y envía las consultas al servidor local. El solucionador reutiliza las reglas de validación para buscar soluciones.
+
+---
+
+## 🧠 Programación declarativa
+
+El proyecto utiliza **hechos y reglas** para representar el conocimiento del jardín, y **unificación, recursión y backtracking** para consultar las restricciones y buscar distribuciones. Encontrarás una explicación más detallada en [INFORME.md](INFORME.md).
