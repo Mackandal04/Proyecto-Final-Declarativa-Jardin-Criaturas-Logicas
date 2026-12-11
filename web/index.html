@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14271f">
+    <title>Jardín de Criaturas Lógicas</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <div class="game-shell">
+      <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
+        <div class="welcome-topline">
+          <a class="brand" href="#inicio" aria-label="Jardín de Criaturas Lógicas">
+            <span class="brand-mark" aria-hidden="true">✿</span>
+            <span class="brand-copy"><strong>Jardín</strong><small>de criaturas lógicas</small></span>
+          </a>
+        </div>
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <p class="eyebrow">RESERVA DEL ALBA · PRIMAVERA</p>
+            <h1 id="welcome-title">Un jardín lleno de vida te espera</h1>
+            <p>Conoce a sus criaturas, encuentra el hogar perfecto para cada una y ayuda a que todos los biomas convivan en armonía.</p>
+            <div class="welcome-actions">
+              <button class="action-button primary welcome-primary" id="welcome-resume" type="button" hidden>Continuar exploración</button>
+              <button class="action-button primary welcome-primary" id="welcome-free" type="button">Explorar jardín libre</button>
+              <button class="action-button secondary welcome-secondary" id="welcome-challenge" type="button">Jugar «Primera Visita»</button>
+              <button class="welcome-help" id="welcome-help" type="button">Cómo jugar</button>
+            </div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <canvas id="welcome-creature" width="320" height="260"></canvas>
+            <span class="welcome-caption">¡Tu equipo te espera!</span>
+          </div>
+        </div>
+        <div class="welcome-notes">
+          <span><b>01</b> Elige una criatura</span>
+          <span><b>02</b> Busca su bioma</span>
+          <span><b>03</b> Escucha los consejos de Musgo</span>
+        </div>
+      </section>
+
+      <div id="game-view" class="game-view" hidden>
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Jardín de Criaturas Lógicas">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span class="brand-copy">
+            <strong>Jardín</strong>
+            <small>de criaturas lógicas</small>
+          </span>
+        </a>
+        <div class="season-label"><span class="season-dot"></span><span>PRIMAVERA · DÍA 01</span></div>
+        <div class="top-status">
+          <span class="status-icon">⌖</span>
+          <span id="population-status">0 / 8 criaturas ubicadas</span>
+        </div>
+        <button class="menu-button" id="menu-button" type="button">☰ Menú</button>
+        <button class="icon-button" id="help-button" type="button" title="Cómo jugar" aria-label="Cómo jugar">?</button>
+      </header>
+
+      <main class="game-grid">
+        <aside class="panel bestiary-panel" aria-labelledby="bestiary-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TU COMPAÑÍA</p>
+              <h1 id="bestiary-title">Bestiario</h1>
+            </div>
+            <span id="creature-count" class="count-chip">0</span>
+          </div>
+          <p class="panel-hint">Elige una criatura y luego pulsa un jardín del mapa.</p>
+          <div id="creature-list" class="creature-list" role="listbox" aria-label="Criaturas disponibles"></div>
+          <button class="subtle-button" id="clear-selection" type="button">Quitar selección</button>
+        </aside>
+
+        <section class="map-column" aria-label="Mapa interactivo del parque">
+          <div class="map-toolbar">
+            <div class="map-title">
+              <span class="map-pin">⌖</span>
+              <div><strong>Reserva del Alba</strong><small>4 biomas · vista de explorador</small></div>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Modo de juego">
+              <button type="button" class="mode-button is-active" data-mode="free">Jardín libre</button>
+              <button type="button" class="mode-button" data-mode="challenge">Desafío</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="world-canvas" width="1000" height="620" aria-label="Mapa superior de los cuatro jardines. Selecciona un recinto para colocar una criatura."></canvas>
+            <div class="map-legend" aria-hidden="true">
+              <span><i class="legend-dot lagoon"></i>Laguna</span>
+              <span><i class="legend-dot forest"></i>Bosque</span>
+              <span><i class="legend-dot rock"></i>Rocas</span>
+              <span><i class="legend-dot meadow"></i>Pradera</span>
+            </div>
+          </div>
+          <div class="map-footnote"><span class="keycap">1</span> Selecciona <span class="keycap">2</span> Asigna al bioma <span class="footnote-spacer"></span><span class="live-indicator"></span> El mundo responde a tus decisiones</div>
+        </section>
+
+        <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+          <div class="inspector-topline"><span class="eyebrow">DIARIO DE CAMPO</span><span class="page-count">01 <i>/</i> 08</span></div>
+          <div id="inspector-content" class="inspector-content">
+            <div class="empty-inspector">
+              <div class="empty-icon">✧</div>
+              <h2 id="inspector-title">Elige una criatura</h2>
+              <p>Sus rasgos, necesidades y hogar aparecerán aquí.</p>
+            </div>
+          </div>
+          <div class="inspector-divider"></div>
+          <div id="garden-focus" class="garden-focus">
+            <p class="eyebrow">BIOMA SELECCIONADO</p>
+            <p class="muted-copy">Pulsa un recinto del mapa para conocer sus condiciones.</p>
+          </div>
+          <div class="challenge-card" id="challenge-card" hidden>
+            <div class="challenge-kicker"><span>✦</span> ENCARGO ACTUAL</div>
+            <strong id="challenge-title">Primera visita</strong>
+            <p id="challenge-description">Aloja la garza en la laguna y completa una distribución válida.</p>
+          </div>
+          <section class="validation-log" id="validation-log" hidden aria-live="polite">
+            <p class="eyebrow">CONSEJOS DE MUSGO</p>
+            <strong id="validation-title"></strong>
+            <ul id="validation-errors"></ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="actionbar">
+        <div class="action-context"><svg class="gnome-avatar" viewBox="0 0 40 44" role="img" aria-label="Musgo, el enano del jardín" shape-rendering="crispEdges"><path fill="#25492f" d="M8 40v-8h4v-5h16v5h4v8z"/><path fill="#e5e6ca" d="M10 22h20v7h-3v5h-3v3h-8v-3h-3v-5h-3z"/><path fill="#eab997" d="M13 17h14v10H13z"/><path fill="#283b2c" d="M15 21h2v2h-2zm8 0h2v2h-2z"/><path fill="#ae4f3e" d="M6 18h28v3H6zm5-2 4-5h3V7h3V3h3v4h2v4h3v5z"/><path fill="#e9d78b" d="M18 31h4v4h-4z"/></svg><span><strong class="guide-name">Musgo · tu guía</strong><span id="action-message">El jardín está tranquilo. ¿A quién invitarás?</span></span></div>
+        <div class="action-buttons">
+          <button class="action-button secondary" id="hint-button" type="button"><span>✧</span> Pedir una pista</button>
+          <button class="action-button secondary" id="all-solutions-button" type="button">Ver soluciones</button>
+          <button class="action-button secondary" id="partial-button" type="button">Revisar parcial</button>
+          <button class="action-button primary" id="validate-button" type="button"><span>✓</span> Validar jardín</button>
+        </div>
+      </footer>
+      </div>
+      <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+      <dialog id="solutions-dialog" class="solutions-dialog">
+        <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+        <p class="eyebrow">ARCHIVO DE MUSGO</p>
+        <h2>Distribuciones posibles</h2>
+        <p id="solutions-summary" class="muted-copy"></p>
+        <div id="solutions-list" class="solutions-list"></div>
+      </dialog>
+
+      <dialog id="help-dialog" class="solutions-dialog help-dialog">
+        <form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form>
+        <p class="eyebrow">GUÍA RÁPIDA</p>
+        <h2>Cuida el equilibrio</h2>
+        <ol>
+          <li>Elige una criatura en el bestiario.</li>
+          <li>Pulsa un recinto para asignarla. Puedes cambiarla de hogar cuando quieras.</li>
+          <li>Valida tu propuesta: Musgo te contará qué ajustes necesita el jardín.</li>
+          <li>En modo desafío, completa el encargo para ganar.</li>
+        </ol>
+        <p class="muted-copy">Puedes volver al menú cuando quieras. La música ambiental es opcional y se controla desde el botón ♫.</p>
+        <p class="muted-copy">Musgo es el enano que cuida el jardín y te ayuda con sus pistas.</p>
+        <section class="rulebook">
+          <p class="eyebrow">REGLAS DEL ECOSISTEMA</p>
+          <ol id="rule-list"></ol>
+        </section>
+      </dialog>
+    </div>
+  </body>
+</html>
